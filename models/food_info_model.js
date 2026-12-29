@@ -8,6 +8,7 @@ export class FoodInfoModel {
     foodUnFavoriteData = [""],
     restaurantFavoriteData = [""],
     restaurantUnFavoriteData = [""],
+    restaurantCancelData = [""],
     foodCartData = [""],
     foodUnCartData = [""],
     foodLiked = [""],
@@ -20,6 +21,7 @@ export class FoodInfoModel {
     this.foodUnFavoriteData = foodUnFavoriteData;
     this.restaurantFavoriteData = restaurantFavoriteData;
     this.restaurantUnFavoriteData = restaurantUnFavoriteData;
+    this.restaurantCancelData = restaurantCancelData;
     this.foodCartData = foodCartData;
     this.foodUnCartData = foodUnCartData;
     this.foodLiked = foodLiked;
@@ -34,6 +36,7 @@ export class FoodInfoModel {
     foodUnFavoriteData,
     restaurantFavoriteData,
     restaurantUnFavoriteData,
+    restaurantCancelData,
     foodCartData,
     foodUnCartData,
     foodLiked,
@@ -49,6 +52,8 @@ export class FoodInfoModel {
         restaurantFavoriteData ?? this.restaurantFavoriteData,
       restaurantUnFavoriteData:
         restaurantUnFavoriteData ?? this.restaurantUnFavoriteData,
+      restaurantCancelData:
+        restaurantCancelData ?? this.restaurantCancelData,
       foodCartData: foodCartData ?? this.foodCartData,
       foodUnCartData: foodUnCartData ?? this.foodUnCartData,
       foodLiked: foodLiked ?? this.foodLiked,
@@ -65,6 +70,7 @@ export class FoodInfoModel {
       foodUnFavoriteData: this.foodUnFavoriteData,
       restaurantFavoriteData: this.restaurantFavoriteData,
       restaurantUnFavoriteData: this.restaurantUnFavoriteData,
+      restaurantCancelData: this.restaurantCancelData,
       foodCartData: this.foodCartData,
       foodUnCartData: this.foodUnCartData,
       foodLiked: this.foodLiked,
@@ -92,6 +98,9 @@ export class FoodInfoModel {
         : [""],
       restaurantUnFavoriteData: Array.isArray(map?.restaurantUnFavoriteData)
         ? map.restaurantUnFavoriteData
+        : [""],
+      restaurantCancelData: Array.isArray(map?.restaurantCancelData)
+        ? map.restaurantCancelData
         : [""],
       foodCartData: Array.isArray(map?.foodCartData)
         ? map.foodCartData
@@ -127,6 +136,7 @@ export class FoodInfoModel {
       foodUnFavoriteData: ${JSON.stringify(this.foodUnFavoriteData)},
       restaurantFavoriteData: ${JSON.stringify(this.restaurantFavoriteData)},
       restaurantUnFavoriteData: ${JSON.stringify(this.restaurantUnFavoriteData)},
+      restaurantCancelData: ${JSON.stringify(this.restaurantCancelData)},
       foodCartData: ${JSON.stringify(this.foodCartData)},
       foodUnCartData: ${JSON.stringify(this.foodUnCartData)},
       foodLiked: ${JSON.stringify(this.foodLiked)},

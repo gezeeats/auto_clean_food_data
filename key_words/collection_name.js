@@ -61,6 +61,8 @@ export class CollectionName {
   static typeFoodView = "typeFoodView";
   static typeResFav = "typeResFav";
   static typeResUnFav = "typeResUnFav";
+  static typeResUnFav = "typeResUnFav";
+  static typeResCancel = "typeResCancel";
   static typeResView = "typeResView";
 
   // Application

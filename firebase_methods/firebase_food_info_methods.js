@@ -68,7 +68,7 @@ export class FirebaseFoodInfoMethods {
     return await this._addArrayData("restaurantViewData", finalData);
   }
 
-  async caddResViewBackUp(resViewDataList) {
+  async addResViewBackUp(resViewDataList) {
     return await this._addBackupArrayData(
       "restaurantViewData",
       resViewDataList,
@@ -175,7 +175,22 @@ export class FirebaseFoodInfoMethods {
   async clearResUnFavData() {
     return await this._clearArrayData("restaurantUnFavoriteData");
   }
+  // Restaurant 
+  async addResCancel(finalData) {
+    return await this._addArrayData("restaurantCancelData", finalData);
+  }
 
+  async addResCancelBackUp(resFavDataList) {
+    return await this._addBackupArrayData(
+      "restaurantCancelData",
+      resFavDataList,
+    );
+  }
+
+  async clearResCancelData() {
+    return await this._clearArrayData("restaurantCancelData");
+  }
+  
   // Cart
   async addCart(finalData) {
     return await this._addArrayData("foodCartData", finalData);

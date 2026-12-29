@@ -324,26 +324,44 @@ if (!timestampString || !Number.isSafeInteger(timestamp)) {
     return `${parts[0]},${values.join(",")}`;
   }
 
+  // calculatedStringResUnFav(resCalculatedStringNew) {
+  //   const parts = resCalculatedStringNew.split(",");
+
+  //   return `0,${parts[1] ?? "0"},0,0`;
+  //   // return `${parts[0]},0,${parts[1] ?? "0"},0,0`;
+  // }
+
+  // calculatedStringResFav(resCalculatedStringNew) {
+  //   const parts = resCalculatedStringNew.split(",");
+
+  //   return `${parts[1] ?? "0"},0,0,0`;
+  //   // return `${parts[0]},${parts[1] ?? "0"},0,0,0`;
+  // }
+
+  // calculatedStringResView(resCalculatedStringNew) {
+  //   const parts = resCalculatedStringNew.split(",");
+
+  //   return `0,0,${parts[1] ?? "0"},${parts[2] ?? "0"}`;
+  //   // return `${parts[0]},0,0,${parts[1] ?? "0"},${parts[2] ?? "0"}`;
+  // }
   calculatedStringResUnFav(resCalculatedStringNew) {
-    const parts = resCalculatedStringNew.split(",");
+  const parts = resCalculatedStringNew.split(",");
+  return `0,${parts[1] ?? "0"},0,0,0`;
+}
 
-    return `0,${parts[1] ?? "0"},0,0`;
-    // return `${parts[0]},0,${parts[1] ?? "0"},0,0`;
-  }
+calculatedStringResFav(resCalculatedStringNew) {
+  const parts = resCalculatedStringNew.split(",");
+  return `${parts[1] ?? "0"},0,0,0,0`;
+}
 
-  calculatedStringResFav(resCalculatedStringNew) {
-    const parts = resCalculatedStringNew.split(",");
-
-    return `${parts[1] ?? "0"},0,0,0`;
-    // return `${parts[0]},${parts[1] ?? "0"},0,0,0`;
-  }
-
-  calculatedStringResView(resCalculatedStringNew) {
-    const parts = resCalculatedStringNew.split(",");
-
-    return `0,0,${parts[1] ?? "0"},${parts[2] ?? "0"}`;
-    // return `${parts[0]},0,0,${parts[1] ?? "0"},${parts[2] ?? "0"}`;
-  }
+calculatedStringResView(resCalculatedStringNew) {
+  const parts = resCalculatedStringNew.split(",");
+  return `0,0,${parts[1] ?? "0"},${parts[2] ?? "0"},0`;
+}
+calculatedStringResCancel(resCalculatedStringNew) {
+  const parts = resCalculatedStringNew.split(",");
+  return `0,0,0,0,${parts[1] ?? "0"}`;
+}
 
   async updateFoodInfo(foodCalculatedStringNew, combinedAppData, type) {
     try {
@@ -382,7 +400,7 @@ if (!timestampString || !Number.isSafeInteger(timestamp)) {
       ) {
         const newRestaurant = new FoodInfoCalculatedModel({
           restaurantIdentification: resId,
-          restaurantInfoCalculated: "0,0,0,0",
+          restaurantInfoCalculated:  "0,0,0,0,0",
           menuCalculated: [finalString],
         });
 
@@ -435,14 +453,27 @@ let foodCalculatedStringFromDB =
     try {
       const restaurantIdentification = resCalculatedStringNew.split(",")[0];
 
+      // const typeMap = {
+      //   [CollectionName.typeResFav]: () =>
+      //     this.calculatedStringResFav(resCalculatedStringNew),
+      //   [CollectionName.typeResUnFav]: () =>
+      //     this.calculatedStringResUnFav(resCalculatedStringNew),
+      //   [CollectionName.typeResView]: () =>
+      //     this.calculatedStringResView(resCalculatedStringNew),
+      // };
       const typeMap = {
-        [CollectionName.typeResFav]: () =>
-          this.calculatedStringResFav(resCalculatedStringNew),
-        [CollectionName.typeResUnFav]: () =>
-          this.calculatedStringResUnFav(resCalculatedStringNew),
-        [CollectionName.typeResView]: () =>
-          this.calculatedStringResView(resCalculatedStringNew),
-      };
+  [CollectionName.typeResFav]: () =>
+    this.calculatedStringResFav(resCalculatedStringNew),
+
+  [CollectionName.typeResUnFav]: () =>
+    this.calculatedStringResUnFav(resCalculatedStringNew),
+
+  [CollectionName.typeResCancel]: () =>
+    this.calculatedStringResCancel(resCalculatedStringNew),
+
+  [CollectionName.typeResView]: () =>
+    this.calculatedStringResView(resCalculatedStringNew),
+};
 
       if (!Object.hasOwn(typeMap, type)) {
         return StringConstants.error;
@@ -668,8 +699,17 @@ let foodCalculatedStringFromDB =
       combinedAppData,
       gap: combinedAppData.recommandation.resUnFavCountGapInSec,
       type: CollectionName.typeResUnFav,
-      backupMethod: "addResUnFavBackUp",
-      clearMethod: "clearResUnFavData",
+backupMethod: "addResUnFavBackUp",
+clearMethod: "clearResUnFavData",
+    });
+  }
+  async cleanResCancelData(foodInfoDataTemp, combinedAppData) {
+    return this._cleanRestaurantData({
+data: foodInfoDataTemp.restaurantCancelData,
+gap: 0,
+type: CollectionName.typeResCancel,
+backupMethod: "addResCancelBackUp",
+clearMethod: "clearResCancelData",
     });
   }
 
@@ -788,6 +828,7 @@ let foodCalculatedStringFromDB =
         "cleanResFavData",
         "cleanResUnFavData",
         "cleanResViewData",
+        "cleanResCancelData",
       ];
 
       for (const method of methods) {
